@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海洋酸化探究教室</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #eaf7fb;
+  color: #173b50;
+  line-height: 1.7;
+}
+header {
+  background: linear-gradient(135deg,#087eaa,#42b9c9);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 18px 0;
+  box-shadow: 0 3px 12px #0001;
+}
+h2 { color: #087eaa; }
+button {
+  background: #087eaa;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-size: 16px;
+  margin: 5px;
+}
+button:active { opacity: .7; }
+input[type=range] { width: 100%; }
+input[type=text] {
+  width: 90%;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+.result {
+  background: #e4f5f8;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #567;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌊 海洋酸化探究教室</h1>
+<p>CO₂ 增加，海洋會發生什麼事？</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>第一關：認識海洋酸化</h2>
+<p>
+海洋會吸收大氣中的二氧化碳（CO₂）。
+當二氧化碳溶入海水後，會產生化學變化，
+使海水的 pH 值逐漸下降，這個現象稱為「海洋酸化」。
+</p>
+<p>想一想：海洋酸化代表海水變成強酸嗎？</p>
+<button onclick="answer1(true)">是</button>
+<button onclick="answer1(false)">不是</button>
+<div id="a1" class="result">請選擇答案。</div>
+</div>
+
+<div class="card">
+<h2>第二關：CO₂ 模擬實驗</h2>
+<p>調整二氧化碳增加程度，觀察示意 pH 值變化。</p>
+<label>CO₂ 增加程度：</label>
+<input type="range" id="co2" min="0" max="100"
+value="0" oninput="simulate()">
+<div class="result">
+<p>CO₂ 程度：<span id="level">0</span>%</p>
+<p>示意 pH 值：<strong id="ph">8.2</strong></p>
+<p id="condition">目前為正常海水示意狀態。</p>
+</div>
+</div>
+
+<div class="card">
+<h2>第三關：海洋生物的影響</h2>
+<p>哪些生物可能受到海洋酸化影響？</p>
+<button onclick="check('貝類')">貝類</button>
+<button onclick="check('珊瑚')">珊瑚</button>
+<button onclick="check('兩者皆是')">兩者皆是</button>
+<div id="a2" class="result">請選擇答案。</div>
+</div>
+
+<div class="card">
+<h2>第四關：探究與思考</h2>
+<p>如果海水酸化持續加劇，你認為會對海洋生態系造成什麼影響？</p>
+<input type="text" id="thought" placeholder="輸入你的想法">
+<button onclick="saveThought()">送出想法</button>
+<div id="a3" class="result"></div>
+</div>
+
+<div class="card">
+<h2>第五關：知識小測驗</h2>
+<p>海洋酸化最主要與哪一種氣體增加有關？</p>
+<button onclick="quiz(false)">氧氣</button>
+<button onclick="quiz(true)">二氧化碳</button>
+<button onclick="quiz(false)">氮氣</button>
+<div id="a4" class="result">請選擇答案。</div>
+</div>
+
+<div class="card">
+<h2>🎓 學習總結</h2>
+<p>
+海洋酸化與大氣二氧化碳增加有密切關係。
+海水 pH 值下降可能影響珊瑚、貝類等生物的
+鈣化作用，進而影響海洋食物網與生態系。
+</p>
+<p>請思考：我們可以如何減少海洋酸化的影響？</p>
+</div>
+
+</main>
+
+<footer>
+海洋酸化互動教學網站｜探究式學習
+</footer>
+
+<script>
+function answer1(correct) {
+ document.getElementById("a1").innerText =
+ correct
+ ? "再想想！海洋酸化不是代表海水變成強酸。"
+ : "答對了！海洋酸化是 pH 值下降，不代表海水已變成強酸。";
+}
+
+function simulate() {
+ let v = Number(document.getElementById("co2").value);
+ let ph = (8.2 - v * 0.012).toFixed(2);
+ document.getElementById("level").innerText = v;
+ document.getElementById("ph").innerText = ph;
+ document.getElementById("condition").innerText =
+ v < 30 ? "海水酸化程度較低（示意）。" :
+ v < 70 ? "海水 pH 下降，生物可能受到影響（示意）。" :
+ "酸化程度較高，可能影響海洋生態系（示意）。";
+}
+
+function check(answer) {
+ document.getElementById("a2").innerText =
+ answer === "兩者皆是"
+ ? "答對了！珊瑚和貝類都可能受到影響。"
+ : "這些生物都可能受到海洋酸化影響，再試一次！";
+}
+
+function saveThought() {
+ let t = document.getElementById("thought").value.trim();
+ document.getElementById("a3").innerText =
+ t ? "你的想法：「" + t + "」" : "請先輸入你的想法。";
+}
+
+function quiz(correct) {
+ document.getElementById("a4").innerText =
+ correct ? "答對了！主要與二氧化碳增加有關。" :
+ "再試一次！想想哪種氣體會溶入海水並造成酸化。";
+}
+</script>
+
+</body>
+</html>
