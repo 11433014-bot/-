@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海洋酸化與消失的貝幣｜探究學習</title>
+<style>
+:root{--navy:#083b5c;--blue:#087ca7;--teal:#45aaa5;--cream:#fff9ed;--coral:#ed8068;--ink:#17384a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink);background:#eaf7f8;line-height:1.65}
+header{padding:54px 22px 42px;text-align:center;color:white;background:linear-gradient(135deg,#06466cdd,#087fa9cc),radial-gradient(circle at 80% 10%,#6bd6d0,transparent 35%);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -5% -70px;height:130px;background:#eaf7f8;border-radius:50%}
+.eyebrow{letter-spacing:.12em;font-size:.9rem;opacity:.9}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;margin:14px 0}header p{max-width:650px;margin:0 auto;font-size:1.1rem}
+main{max-width:1000px;margin:-5px auto 60px;padding:0 18px;position:relative}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 24px}
+nav button,.btn{border:0;border-radius:999px;padding:10px 17px;background:white;color:var(--navy);font-weight:700;cursor:pointer;box-shadow:0 3px 12px #063b5c12}
+nav button.active,.btn.primary{background:var(--navy);color:white}
+.panel{display:none;background:white;border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 12px 35px #164c6410;margin-bottom:20px}
+.panel.active{display:block}.kicker{color:#218b8b;font-weight:800;font-size:.85rem;letter-spacing:.08em}
+h2{margin:5px 0 12px;color:var(--navy);font-size:clamp(1.45rem,3vw,2rem)}h3{color:var(--navy);margin:.3em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#eaf7f8;border-radius:16px;padding:18px}.warm{background:#fff4df}.callout{border-left:5px solid var(--coral);padding:12px 16px;background:#fff8f1;border-radius:0 12px 12px 0;margin:18px 0}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:18px 0}
+.choice{border:2px solid #d6e9ed;background:#f7fcfc;border-radius:14px;padding:16px;text-align:center;cursor:pointer;font-weight:700;font-size:1.05rem}
+.choice:hover,.choice:focus{border-color:var(--teal)}.choice.selected{border-color:var(--blue);background:#e1f4f7}
+.feedback{min-height:48px;font-weight:700;color:var(--navy);padding:10px 0}
+.beaker{width:110px;height:145px;border:4px solid #7bb6c6;border-top:0;border-radius:0 0 22px 22px;margin:10px auto 16px;position:relative;overflow:hidden;background:#f7ffff}
+.liquid{position:absolute;bottom:0;left:0;right:0;height:60%;background:#54a8c7;transition:height .35s,background .35s}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubble{position:absolute;bottom:10px;width:7px;height:7px;border:1px solid #fff;border-radius:50%;animation:rise 2s infinite ease-in}
+@keyframes rise{to{transform:translateY(-115px);opacity:0}}
+input[type=range]{width:100%;accent-color:#087ca7}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid #d5e5e9;padding:10px;text-align:left}th{background:#eaf7f8}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;border-radius:12px;border:1px solid #d6e9ed;background:#f7fcfc;padding:12px;cursor:pointer}
+footer{text-align:center;color:#557582;padding:20px}
+@media(max-width:600px){header{padding-top:38px}.panel{border-radius:16px}nav button{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">國中自然科｜探究與實作</div>
+<h1>海洋酸化<br>與消失的貝幣</h1>
+<p>海洋調查員，準備好找出貝殼消失的線索了嗎？觀察、提出問題、模擬實驗，最後用證據解開謎題。</p>
+</header>
+<main>
+<nav aria-label="學習關卡">
+<button class="active" data-tab="0">1｜情境觀察</button><button data-tab="1">2｜猜猜酸鹼</button><button data-tab="2">3｜模擬實驗</button><button data-tab="3">4｜貝殼線索</button><button data-tab="4">5｜挑戰測驗</button>
+</nav>
+<section class="panel active">
+<div class="kicker">MISSION 01</div><h2>海洋發生什麼事？</h2>
+<div class="grid">
+<div class="card"><h3>生活情境</h3><p>大氣中的二氧化碳（CO₂）增加，其中一部分會進入海水。CO₂ 溶入海水後，會改變海水的酸鹼平衡。</p></div>
+<div class="card warm"><h3>想一想</h3><p>文蛤、牡蠣等貝類，可能面臨哪些影響？海水變化會不會影響貝殼形成？</p></div>
+</div>
+<div class="callout"><b>探究任務：</b>設計一個公平的實驗，檢驗二氧化碳是否會影響水的酸鹼性。</div>
+<h3>寫下你的探究問題</h3><textarea id="question" rows="3" style="width:100%;padding:12px;border:1px solid #c9dfe5;border-radius:12px" placeholder="我想知道……"></textarea>
+</section>
+<section class="panel">
+<div class="kicker">MISSION 02</div><h2>哪一杯水是酸的？</h2><p>水看起來都很清澈，光用眼睛能判斷酸鹼性嗎？請先猜一猜，再查看提示。</p>
+<div class="options"><button class="choice" data-answer="A">A 杯<br>🧪</button><button class="choice" data-answer="B">B 杯<br>🧪</button><button class="choice" data-answer="C">C 杯<br>🧪</button></div>
+<div id="guess" class="feedback" aria-live="polite">選一杯你認為是酸性的水。</div>
+<button class="btn" id="reveal">查看提示</button>
+<div id="hint" class="callout" hidden>酸鹼性不能只靠外觀判斷。可以使用酸鹼指示劑或 pH 試紙觀察、測量。</div>
+</section>
+<section class="panel">
+<div class="kicker">MISSION 03</div><h2>讓二氧化碳進入水中</h2><p>拖曳滑桿，模擬二氧化碳進入水中的程度。觀察示意 pH 與顏色如何改變。</p>
+<div class="grid">
+<div class="card" style="text-align:center"><div class="beaker"><div class="liquid" id="liquid"></div><div class="bubbles" id="bubbles"></div></div><b id="waterLabel">水樣：起始狀態</b></div>
+<div class="card"><label for="co2"><b>二氧化碳進入水中的程度：<span id="co2num">0</span>/10</b></label><input id="co2" type="range" min="0" max="10" value="0"><p>示意 pH：<strong id="ph">8.2</strong></p><p id="state">接近弱鹼性</p><button class="btn" id="reset">重設實驗</button></div>
+</div>
+<div class="callout">科學原理：CO₂ + H₂O ⇌ H₂CO₃。碳酸相關平衡可能釋出 H⁺，使 pH 下降。這是教學示意模型，不代表真實海水的精確數值。</div>
+<h3>公平實驗想一想</h3><p>若要比較「是否吹入呼氣」的影響，哪些條件應該保持相同？</p><textarea rows="2" style="width:100%;padding:12px;border:1px solid #c9dfe5;border-radius:12px" placeholder="例如：水量、指示劑滴數、杯子大小……"></textarea>
+</section>
+<section class="panel">
+<div class="kicker">MISSION 04</div><h2>貝殼留下什麼線索？</h2>
+<div class="grid"><div class="card"><h3>觀察</h3><p>貝類等生物需要利用海水中的碳酸根，形成碳酸鈣殼體。</p></div><div class="card warm"><h3>推理</h3><p>海洋酸化會降低碳酸根的可利用程度，可能使部分生物形成或維持殼體更困難。</p></div></div>
+<div class="callout"><b>注意：</b>海洋酸化不代表所有貝殼立即消失；生物反應會因物種、環境與水質而不同。</div>
+<h3>用證據完成句子</h3><p>因為我們觀察到＿＿＿＿，所以推測＿＿＿＿；這與＿＿＿＿的原理相符。</p><textarea rows="3" style="width:100%;padding:12px;border:1px solid #c9dfe5;border-radius:12px" placeholder="寫下你的觀察、證據與推論……"></textarea>
+</section>
+<section class="panel">
+<div class="kicker">MISSION 05</div><h2>海洋調查員挑戰</h2><div class="quiz" id="quiz">
+<h3>1. 二氧化碳溶入水中，通常會使水的 pH？</h3>
+<button data-correct="false">A. 上升</button><button data-correct="true">B. 下降</button><button data-correct="false">C. 完全不變</button><div class="feedback" id="qfeedback"></div>
+</div>
+<div class="callout"><b>延伸行動：</b>想一個本週可以做到的減碳行動，例如短程步行、搭乘大眾運輸或節約用電。</div>
+<textarea rows="2" style="width:100%;padding:12px;border:1px solid #c9dfe5;border-radius:12px" placeholder="我本週想做到……"></textarea>
+</section>
+<div style="display:flex;justify-content:space-between;gap:12px"><button class="btn" id="prev">← 上一關</button><button class="btn primary" id="next">下一關 →</button></div>
+</main>
+<footer>海洋酸化探究學習｜觀察現象、提出問題、用證據推理</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')],panels=[...document.querySelectorAll('.panel')];let current=0;
+function show(n){current=Math.max(0,Math.min(4,n));tabs.forEach((b,i)=>b.classList.toggle('active',i===current));panels.forEach((p,i)=>p.classList.toggle('active',i===current));document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===4?'回到第一關 ↺':'下一關 →';window.scrollTo({top:0,behavior:'smooth'})}
+tabs.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.tab)));document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current===4?0:current+1);
+document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('guess').textContent='你選了 '+b.dataset.answer+' 杯。接著想想：你需要什麼證據才能確認？'});
+document.getElementById('reveal').onclick=()=>document.getElementById('hint').hidden=false;
+const slider=document.getElementById('co2');function update(){let v=+slider.value,ph=Math.max(5.8,8.2-v*.24);document.getElementById('co2num').textContent=v;document.getElementById('ph').textContent=ph.toFixed(1);document.getElementById('liquid').style.height=(50+v*3)+'%';document.getElementById('liquid').style.background=v<3?'#54a8c7':v<7?'#55aaa0':'#e2c14e';document.getElementById('state').textContent=v<3?'接近弱鹼性':v<7?'酸鹼性逐漸改變':'酸性增加（示意）';document.getElementById('waterLabel').textContent=v===0?'水樣：起始狀態':'水樣：CO₂ 程度 '+v}
+slider.addEventListener('input',update);document.getElementById('reset').onclick=()=>{slider.value=0;update()};
+document.querySelectorAll('#quiz button').forEach(b=>b.onclick=()=>{document.getElementById('qfeedback').textContent=b.dataset.correct==='true'?'答對了！CO₂ 溶於水後，碳酸相關平衡可能使 pH 下降。':'再想想：pH 越低，代表酸性越強。';});
+</script>
+</body>
+</html>
